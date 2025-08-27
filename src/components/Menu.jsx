@@ -158,6 +158,9 @@ export function Menu({ setFlag, flag }) {
                 </button>
               </div>
             )}
+            <button> 
+              PROBANDO
+            </button>
           </div>
           <SiGooglehome
             className="text-4xl cursor-pointer ml-auto"
@@ -175,7 +178,7 @@ export function Menu({ setFlag, flag }) {
           }}
           className="mt-4 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-500"
         >
-          Cerrar Sesión
+          Cerrar Sesión 
         </button>
       </div>
     </div>
