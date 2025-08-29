@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import { SiGooglehome } from "react-icons/si";
+import { Link, useNavigate } from "react-router-dom";
 export function Menu({ setFlag, flag }) {
   const [isDropdownOpen1, setDropdownOpen1] = useState(false);
   const [isDropdownOpen2, setDropdownOpen2] = useState(false);
@@ -11,6 +12,8 @@ export function Menu({ setFlag, flag }) {
   const toggleDropdown2 = () => setDropdownOpen2(!isDropdownOpen2);
   const toggleDropdown3 = () => setDropdownOpen3(!isDropdownOpen3);
   const toggleDropdown4 = () => setDropdownOpen4(!isDropdownOpen4);
+
+   const navigate = useNavigate();
 
   return (
     <div>
@@ -26,20 +29,17 @@ export function Menu({ setFlag, flag }) {
             {isDropdownOpen1 && (
               <div className="absolute bg-white text-black border border-gray-300 mt-1 rounded shadow-lg w-40">
                 <button
-                  className="block px-4 py-2 hover:bg-gray-100 text-sm"
+                  className="block px-4 py-2 hover:bg-gray-100 text-sm "
                   onClick={() => {
-                    setFlag(2);
+                    navigate('/pVenta')
                   }}
                 >
                   Punto de Venta
                 </button>
-                {/* <button className="block px-4 py-2 hover:bg-gray-100 text-sm">
-                  Ajustes de Ventas
-                </button> */}
-                <button
-                  className="block px-4 py-2 hover:bg-gray-100 text-sm"
+                 <button
+                  className="block px-4 py-2 hover:bg-gray-100 text-sm "
                   onClick={() => {
-                    setFlag(12);
+                    navigate('/iVenta')
                   }}
                 >
                   Informe
@@ -60,7 +60,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm "
                   onClick={() => {
-                    setFlag(3);
+                    navigate('/nProducto')
                   }}
                 >
                   Nuevo
@@ -68,7 +68,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm "
                   onClick={() => {
-                    setFlag(6);
+                   navigate('/e-mProducto')
                   }}
                 >
                   Eliminar/Modificar
@@ -76,7 +76,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm"
                   onClick={() => {
-                    setFlag(9);
+                    navigate('/iProducto')
                   }}
                 >
                   Informe
@@ -97,7 +97,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm"
                   onClick={() => {
-                    setFlag(4);
+                    navigate('/nProveedor')
                   }}
                 >
                   Nuevo
@@ -105,7 +105,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm "
                   onClick={() => {
-                    setFlag(7);
+                    navigate('/e-mProveedor')
                   }}
                 >
                   Eliminar/Modificar
@@ -114,7 +114,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm"
                   onClick={() => {
-                    setFlag(10);
+                   navigate('/iProveedor')
                   }}
                 >
                   Informe
@@ -135,7 +135,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm"
                   onClick={() => {
-                    setFlag(5);
+                    navigate('/nCliente')
                   }}
                 >
                   Nuevo
@@ -143,7 +143,7 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm"
                   onClick={() => {
-                    setFlag(8);
+                    navigate('/e-mCliente')
                   }}
                 >
                   Eliminar/Modificar
@@ -151,21 +151,18 @@ export function Menu({ setFlag, flag }) {
                 <button
                   className="block px-4 py-2 hover:bg-gray-100 text-sm"
                   onClick={() => {
-                    setFlag(11);
+                    navigate('/iCliente')
                   }}
                 >
                   Informe
                 </button>
               </div>
             )}
-            <button> 
-              PROBANDO
-            </button>
           </div>
           <SiGooglehome
             className="text-4xl cursor-pointer ml-auto"
             onClick={() => {
-              setFlag(1);
+              navigate('/')
             }}
             s
           />
@@ -174,11 +171,11 @@ export function Menu({ setFlag, flag }) {
       <div className="fixed bottom-4 right-4">
         <button
           onClick={(e) => {
-            setFlag(0);
+            navigate('/login')
           }}
           className="mt-4 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-500"
         >
-          Cerrar Sesión 
+          Cerrar Sesión
         </button>
       </div>
     </div>

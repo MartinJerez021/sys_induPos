@@ -1,17 +1,18 @@
 import React from "react";
 import { useState } from "react";
 import { FaUserCircle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 export function Login({ setFlag, flag }) {
   const [nombreUsuario, setNombreUsuario] = useState("");
   const [contraseña, setContraseña] = useState("");
-
+  const navigate = useNavigate();
   let logueo = (event) => {
     event.preventDefault();
-    if ((nombreUsuario === "Martin", contraseña === "123")) {
-      alert("Bienvenido")
+    if ((nombreUsuario === "Martin" && contraseña === "123")) {
+      alert("Bienvenido");
       setContraseña("");
       setNombreUsuario("");
-      setFlag(1);
+      navigate('/');
       console.log(flag);
     } else {
       alert("Usuario y/o Contraseña incorrectos");
